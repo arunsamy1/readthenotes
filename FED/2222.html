@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2222</title>
+<style>*{box-sizing:border-box;}body{font-family:sans-serif;margin:0;padding:24px;line-height:1.8;font-size:20px;text-align:left;word-wrap:break-word;}h1{font-size:2.2em;}h2{font-size:1.9em;}h3{font-size:1.6em;}h4{font-size:1.4em;}h5{font-size:1.2em;}h6{font-size:1.1em;}p{margin:0.6em 0;}pre{background:#f4f4f4;padding:14px;border-radius:4px;overflow-x:auto;font-size:18px;white-space:pre-wrap;word-break:break-all;}code{background:#f4f4f4;padding:2px 6px;border-radius:3px;font-size:18px;word-break:break-all;}img{max-width:100%;height:auto;display:block;}table{border-collapse:collapse;overflow-x:auto;display:block;margin:0.8em 0;}th,td{border:1px solid #ccc;padding:6px 12px;text-align:left;}th{background:#f0f0f0;font-weight:bold;}tr:nth-child(even) td{background:#fafafa;}hr{border:none;border-top:1px solid #ccc;}blockquote{border-left:4px solid #ccc;margin:0;padding-left:16px;color:#555;}ul,ol{padding-left:28px;}a{color:#0366d6;}@media(max-width:600px){body{font-size:17px;padding:16px;}h1{font-size:1.7em;}h2{font-size:1.5em;}h3{font-size:1.3em;}pre,code{font-size:15px;}}</style>
+</head>
+<body>
+<p>Here is the rewritten prompt. It instructs the LLM to fetch current data (not use pre-supplied numbers) and transpose the table so that months become columns and metrics become rows.</p>
+<hr>
+<h2>The Prompt (Transposed, Data-Fetching Version)</h2>
+<pre><code>You are a financial data analyst with real-time web search capability.
+
+Your task is to research and compile current Federal Reserve liquidity operation data for the months of May 2026 through October 2026, then present it in a transposed table.
+
+First, search for and retrieve the following current data points from authoritative sources (Federal Reserve announcements, NY Fed operational statements, Bloomberg, Reuters, or official FOMC documents):
+
+Required metrics for each month:
+- Reserve Management Purchases (RMP) in billions USD (positive = injection)
+- Reinvestment Purchases (MBS principal reinvested) in billions USD (positive = injection)
+- Treasury Run-off (Quantitative Tightening) in billions USD (positive number = removal from system)
+- MBS Run-off (Quantitative Tightening) in billions USD (positive number = removal from system)
+- Net monthly change in billions USD (positive = net injection, negative = net removal)
+
+Months to cover:
+- May 2026
+- June 2026
+- July 2026
+- August 2026
+- September 2026
+- October 2026
+
+If actual data for future months (e.g., September, October) is not yet available, use the Federal Reserve's announced policy caps as the projected values. Clearly label projected values with an asterisk.
+
+Present the data in a TRANSPOSED table where:
+- ROWS = the five metrics (RMP, Reinvest Purchases, Treasury Run-off, MBS Run-off, Net Change)
+- COLUMNS = the six months (May through October)
+
+Format example:
+
+| Metric | May 2026 | June 2026 | July 2026 | August 2026 | September 2026 | October 2026 |
+|--------|---------|----------|----------|-------------|----------------|---------------|
+| RMP | +$XXB | +$XXB | ... | ... | ... | ... |
+| Reinvest Purchases | +$XXB | ... | ... | ... | ... | ... |
+| Treasury Run-off | -$XXB | ... | ... | ... | ... | ... |
+| MBS Run-off | -$XXB | ... | ... | ... | ... | ... |
+| Net Change | +/-$XXB | ... | ... | ... | ... | ... |
+
+After the table, add a brief "Key Thresholds" section explaining:
+- The bank reserve level that would trigger a pause of QT (with source)
+- Any caveats about why actual MBS run-off may not reach the cap in a given month
+
+All dollar amounts must be in billions of USD. Include a source citation for each metric value.
+</code></pre>
+<hr>
+<h2>What This Prompt Does Differently</h2>
+<table>
+<thead>
+<tr><th>Element</th><th>Purpose</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>"Real-time web search capability"</strong></td><td>Instructs the LLM to fetch live data rather than use training cutoffs</td></tr>
+<tr><td><strong>No embedded numbers</strong></td><td>Forces the LLM to retrieve current values each time</td></tr>
+<tr><td><strong>Transposed orientation</strong></td><td>Months as columns, metrics as rows (flipped from previous format)</td></tr>
+<tr><td><strong>Projection labeling rule</strong></td><td>Asterisk for future months where only caps exist</td></tr>
+<tr><td><strong>Source citation requirement</strong></td><td>Ensures traceability of each number</td></tr>
+<tr><td><strong>Key thresholds section</strong></td><td>Maintains the critical caveats about pause triggers</td></tr>
+</tbody>
+</table>
+<hr>
+<p>To use this prompt, copy and paste it into any LLM that supports web search (such as ChatGPT with browsing enabled, Perplexity, or Claude with internet access).</p>
+</body>
+</html>

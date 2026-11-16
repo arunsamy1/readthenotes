@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>prompt-new</title>
+<style>*{box-sizing:border-box;}body{font-family:sans-serif;margin:0;padding:24px;line-height:1.8;font-size:20px;text-align:left;word-wrap:break-word;}h1{font-size:2.2em;}h2{font-size:1.9em;}h3{font-size:1.6em;}h4{font-size:1.4em;}h5{font-size:1.2em;}h6{font-size:1.1em;}p{margin:0.6em 0;}pre{background:#f4f4f4;padding:14px;border-radius:4px;overflow-x:auto;font-size:18px;white-space:pre-wrap;word-break:break-all;}code{background:#f4f4f4;padding:2px 6px;border-radius:3px;font-size:18px;word-break:break-all;}img{max-width:100%;height:auto;display:block;}table{border-collapse:collapse;overflow-x:auto;display:block;margin:0.8em 0;}th,td{border:1px solid #ccc;padding:6px 12px;text-align:left;}th{background:#f0f0f0;font-weight:bold;}tr:nth-child(even) td{background:#fafafa;}hr{border:none;border-top:1px solid #ccc;}blockquote{border-left:4px solid #ccc;margin:0;padding-left:16px;color:#555;}ul,ol{padding-left:28px;}a{color:#0366d6;}@media(max-width:600px){body{font-size:17px;padding:16px;}h1{font-size:1.7em;}h2{font-size:1.5em;}h3{font-size:1.3em;}pre,code{font-size:15px;}}</style>
+</head>
+<body>
+<p>Great prompt — well-structured and clear. Here are a few targeted improvements:</p>
+<hr>
+<h1>Improved prompt</h1>
+<pre><code>You are a financial data analyst with real-time web search capability.
+
+Search authoritative sources (Federal Reserve press releases, NY Fed operational 
+statements, FOMC minutes, Bloomberg, Reuters) to compile Federal Reserve liquidity 
+operation data from May 2026 through October 2026.
+
+---
+
+STEP 1 — DATA RETRIEVAL
+
+For each month, retrieve or estimate the following metrics (in billions USD):
+
+1. Reserve Management Purchases (RMP) — positive = injection
+2. Reinvestment Purchases — MBS principal reinvested, positive = injection
+3. Treasury Run-off (QT cap) — report as negative (removal)
+4. MBS Run-off (QT cap) — report as negative (removal)
+5. Net Monthly Change — sum of above four; positive = net injection
+
+Labeling rules:
+- Confirmed actual data → no marker
+- Projected from announced Fed policy caps → asterisk (*)
+- Estimated/inferred → dagger (†) with explanation in footnotes
+
+---
+
+STEP 2 — TRANSPOSED TABLE
+
+Present results with ROWS = metrics, COLUMNS = months:
+
+| Metric                | May 2026 | Jun 2026 | Jul 2026 | Aug 2026 | Sep 2026 | Oct 2026 |
+|-----------------------|----------|----------|----------|----------|----------|----------|
+| RMP                   |          |          |          |          |          |          |
+| Reinvest purchases    |          |          |          |          |          |          |
+| Treasury run-off      |          |          |          |          |          |          |
+| MBS run-off           |          |          |          |          |          |          |
+| Net change            |          |          |          |          |          |          |
+| Cumulative change     |          |          |          |          |          |          |
+
+Add a Cumulative Change row calculated from the May baseline.
+
+---
+
+STEP 3 — KEY THRESHOLDS &amp; CAVEATS
+
+After the table, include:
+
+1. QT pause trigger — the reserve balance level (as % of GDP or $ amount) 
+   that would cause the Fed to halt or slow QT. Cite source and date.
+
+2. MBS run-off caveat — explain why actual MBS run-off may fall short of 
+   the cap in any given month (prepayment rates, origination slowdown, etc.).
+
+3. RMP context — clarify whether RMP operations are active, on pause, 
+   or concluded as of the most recent Fed statement.
+
+4. Data gaps — explicitly list any months or metrics where live data was 
+   unavailable and state what assumption was used.
+
+---
+
+FORMATTING RULES
+- All figures in billions USD, one decimal place (e.g., –$47.5B)
+- Negative values: –$XX.XB (minus sign before dollar sign)
+- Each metric value must include an inline citation (source, date)
+- If a metric is zero, write $0 — do not leave blank
+</code></pre>
+<hr>
+<h2>What changed and why</h2>
+<p>The main additions over your original:</p>
+<ul>
+<li><strong>Dagger marker (†)</strong> distinguishes inferred estimates from announced policy caps — important because RMP and reinvestment data often requires reading between the lines of NY Fed statements, not just pulling a published cap number.</li>
+<li><strong>Cumulative row</strong> added to the table spec, since that's analytically useful and was in your previous tables.</li>
+<li><strong>Step 3 expanded</strong> — split RMP context into its own item, since RMP (reserve management) is operationally distinct from QT and often gets conflated.</li>
+<li><strong>Data gaps rule</strong> forces the model to be explicit about assumptions rather than silently filling unknowns, which is the biggest failure mode for this type of prompt.</li>
+<li><strong>Negative formatting rule</strong> (<code>–$XX.XB</code>) prevents the common <code>$–XX.XB</code> formatting error.</li>
+</ul>
+</body>
+</html>
